@@ -175,8 +175,14 @@ def login():
     username = st.text_input("Username")
     password = st.text_input("Password", type="password")
     if st.button("Login"):
-        expected_username = st.secrets.get("APP_USERNAME", os.getenv("APP_USERNAME"))
-        expected_password = st.secrets.get("APP_PASSWORD", os.getenv("APP_PASSWORD"))
+        try:
+            secret_username = st.secrets.get("APP_USERNAME")
+            secret_password = st.secrets.get("APP_PASSWORD")
+        except Exception:
+            secret_username = None
+            secret_password = None
+        expected_username = secret_username or os.getenv("APP_USERNAME")
+        expected_password = secret_password or os.getenv("APP_PASSWORD")
         if not expected_username or not expected_password:
             st.error("Login is not configured. Set APP_USERNAME and APP_PASSWORD in the environment or Streamlit secrets.")
             return False
