@@ -9,7 +9,7 @@ import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)
 # For example, running this (by clicking run or pressing Shift+Enter) will list all files under the input directory
 
 import os
-for dirname, _, filenames in os.walk('/Users/venkatareddyvelagala/Desktop/CN/finals/archive (2)'):
+for dirname, _, filenames in os.walk('data'):
     for filename in filenames:
         print(os.path.join(dirname, filename))
 
@@ -43,10 +43,10 @@ def imgPaths(filepath):
     
     return df
 # Create Variables
-train_image_dir = Path('/Users/venkatareddyvelagala/Desktop/CN/finals/archive (2)/asl_alphabet_train/asl_alphabet_train')
+train_image_dir = Path('data/asl_alphabet_train/asl_alphabet_train')
 train_filepaths = list(train_image_dir.glob(r'**/*.jpg'))
 
-test_image_dir = Path('/Users/venkatareddyvelagala/Desktop/CN/finals/archive (2)/asl_alphabet_test/asl_alphabet_test')
+test_image_dir = Path('data/asl_alphabet_test/asl_alphabet_test')
 test_filepaths = list(train_image_dir.glob(r'**/*.jpg'))
 
 # Create df
